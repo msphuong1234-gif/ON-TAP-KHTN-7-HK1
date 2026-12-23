@@ -5,695 +5,203 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:,">
-<title>60 câu trắc nghiệm KHTN 7</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<title>45 câu trắc nghiệm KHTN 7</title>
 <style>
-:root{
-  color-scheme: light dark;
-  --bg:#e9f1ee; --panel:#ffffff; --ink:#16302a; --muted:#5a726b;
-  --line:#d3e0da; --teal:#0e6b5c; --teal-soft:#e0efe9;
-  --sinh:#1e7a3c; --sinh-soft:#e2f2e4;
-  --ly:#1c5fa8; --ly-soft:#e1ecf8;
-  --hoa:#7a3fa0; --hoa-soft:#f0e6f7;
-  --good:#177245; --good-bg:#dcf2e3; --bad:#b3261e; --bad-bg:#fbe3e1;
-  --amber:#b97a08; --shadow:0 10px 30px rgba(16,55,45,.10);
-}
-@media (prefers-color-scheme: dark){
-  :root{
-    --bg:#0d1714; --panel:#16241f; --ink:#e6f0eb; --muted:#9db4aa;
-    --line:#2a3d35; --teal:#3fc7a8; --teal-soft:#17332b;
-    --sinh:#5fce7f; --sinh-soft:#17301d;
-    --ly:#6faeec; --ly-soft:#17293c;
-    --hoa:#c391e8; --hoa-soft:#2a1c38;
-    --good:#5fce8f; --good-bg:#173a26; --bad:#f08a82; --bad-bg:#3d1d1a;
-    --amber:#e0a83e; --shadow:0 10px 30px rgba(0,0,0,.35);
-  }
-}
-*{box-sizing:border-box}
-html,body{margin:0;padding:0}
-body{
-  font-family:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;
-  background:var(--bg); color:var(--ink); line-height:1.55;
-  -webkit-text-size-adjust:100%;
-}
-.wrap{max-width:780px;margin:0 auto;padding:20px 16px calc(28px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-button{font-family:inherit;cursor:pointer}
-:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
-
-/* ---------- start screen ---------- */
-.lead{margin:6px 2px 18px}
-.lead .kicker{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--teal)}
-.lead h1{font-size:clamp(24px,5.5vw,34px);line-height:1.2;margin:6px 0 8px;font-weight:800}
-.lead p{margin:0;color:var(--muted);font-size:15.5px;max-width:60ch}
-.mode-all{
-  width:100%;text-align:left;border:none;border-radius:20px;padding:20px;
-  background:var(--teal);color:#fff;box-shadow:var(--shadow);
-  display:flex;align-items:center;gap:16px;min-height:88px;
-}
-@media (prefers-color-scheme: dark){.mode-all{background:#0e5a4d;color:#eafff7}}
-.mode-all .big{font-size:40px;font-weight:800;line-height:1;flex:none}
-.mode-all .t{font-size:18px;font-weight:700}
-.mode-all .d{font-size:14px;opacity:.88;margin-top:2px}
-.mode-all .go{margin-left:auto;flex:none;font-size:22px;font-weight:700}
-.mode-all:hover{filter:brightness(1.07)}
-.or{display:flex;align-items:center;gap:12px;margin:20px 2px 12px;color:var(--muted);font-size:13.5px;font-weight:600}
-.or::before,.or::after{content:"";height:1px;background:var(--line);flex:1}
-.modes{display:grid;grid-template-columns:1fr;gap:12px}
-@media(min-width:640px){.modes{grid-template-columns:repeat(3,1fr)}}
-.mode{
-  text-align:left;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);
-  border-radius:18px;padding:16px;box-shadow:var(--shadow);min-height:76px;
-  display:flex;gap:13px;align-items:flex-start;
-}
-@media(min-width:640px){.mode{flex-direction:column;gap:10px}}
-.mode:hover{border-color:currentColor}
-.mode .ic{flex:none;width:44px;height:44px;border-radius:13px;display:grid;place-items:center}
-.mode .ic svg{width:26px;height:26px}
-.mode.sinh{color:var(--sinh)} .mode.ly{color:var(--ly)} .mode.hoa{color:var(--hoa)}
-.mode.sinh .ic{background:var(--sinh-soft)} .mode.ly .ic{background:var(--ly-soft)} .mode.hoa .ic{background:var(--hoa-soft)}
-.mode .t{font-size:17px;font-weight:700;color:var(--ink)}
-.mode .n{font-size:13px;font-weight:700}
-.mode .d{font-size:13.5px;color:var(--muted);margin-top:3px;line-height:1.45}
-.how{margin-top:22px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px 18px}
-.how h2{font-size:15px;margin:0 0 8px}
-.how ul{margin:0;padding-left:20px;color:var(--muted);font-size:14.5px}
-.how li{margin:4px 0}
-.note{margin:14px 2px 0;font-size:13px;color:var(--muted)}
-
-/* ---------- quiz ---------- */
-.hidden{display:none!important}
-.topbar{display:flex;align-items:center;gap:10px;margin-bottom:12px}
-.quit{
-  border:1.5px solid var(--line);background:var(--panel);color:var(--ink);
-  border-radius:999px;padding:8px 14px;font-size:14px;font-weight:600;min-height:40px;
-}
-.score{margin-left:auto;display:flex;gap:8px}
-.chip{border-radius:999px;padding:6px 13px;font-size:14px;font-weight:700;min-height:36px;display:inline-flex;align-items:center;gap:5px}
-.chip.ok{background:var(--good-bg);color:var(--good)}
-.chip.no{background:var(--bad-bg);color:var(--bad)}
-.progress{height:10px;border-radius:999px;background:var(--line);overflow:hidden}
-.progress i{display:block;height:100%;width:0;background:var(--teal);border-radius:999px;transition:width .35s ease}
-@media (prefers-reduced-motion: reduce){.progress i{transition:none}}
-.meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 2px 10px}
-.meta .count{font-size:15px;font-weight:800}
-.tag{font-size:12.5px;font-weight:700;border-radius:999px;padding:4px 11px}
-.tag.sinh{background:var(--sinh-soft);color:var(--sinh)}
-.tag.ly{background:var(--ly-soft);color:var(--ly)}
-.tag.hoa{background:var(--hoa-soft);color:var(--hoa)}
-.tag.ref{background:var(--teal-soft);color:var(--teal)}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:20px}
-.qtext{font-size:clamp(17px,4.4vw,20px);font-weight:700;line-height:1.45;margin:0 0 16px}
-table.data{border-collapse:collapse;width:100%;margin:0 0 16px;font-size:13.5px}
-table.data th,table.data td{border:1px solid var(--line);padding:6px 4px;text-align:center}
-table.data th{background:var(--ly-soft);color:var(--ly);font-weight:700;text-align:left;padding-left:8px;white-space:nowrap}
-@media(max-width:420px){table.data{font-size:12px}table.data th{white-space:normal}}
-.opts{display:grid;gap:10px}
-.opt{
-  display:flex;align-items:flex-start;gap:12px;text-align:left;width:100%;
-  border:1.5px solid var(--line);background:var(--panel);color:var(--ink);
-  border-radius:15px;padding:13px 15px;font-size:16px;line-height:1.45;min-height:54px;
-}
-.opt .k{
-  flex:none;width:30px;height:30px;border-radius:9px;background:var(--teal-soft);color:var(--teal);
-  display:grid;place-items:center;font-weight:800;font-size:14.5px;margin-top:1px;
-}
-.opt:not(:disabled):hover{border-color:var(--teal)}
-.opt:disabled{cursor:default;opacity:1}
-.opt.correct{background:var(--good-bg);border-color:var(--good)}
-.opt.correct .k{background:var(--good);color:#fff}
-.opt.wrong{background:var(--bad-bg);border-color:var(--bad)}
-.opt.wrong .k{background:var(--bad);color:#fff}
-.opt.dim{opacity:.55}
-.opt .mark{margin-left:auto;flex:none;font-weight:800;font-size:17px}
-.opt.correct .mark{color:var(--good)} .opt.wrong .mark{color:var(--bad)}
-.feedback{margin-top:16px;border-radius:15px;padding:14px 16px;font-size:15px}
-.feedback.ok{background:var(--good-bg)}
-.feedback.no{background:var(--bad-bg)}
-.feedback .h{font-weight:800;margin-bottom:3px}
-.feedback.ok .h{color:var(--good)} .feedback.no .h{color:var(--bad)}
-.next{
-  width:100%;margin-top:14px;border:none;border-radius:15px;padding:15px;
-  background:var(--teal);color:#fff;font-size:16.5px;font-weight:700;min-height:54px;
-}
-@media (prefers-color-scheme: dark){.next{background:#0e5a4d;color:#eafff7}}
-.next:hover{filter:brightness(1.08)}
-
-/* ---------- result ---------- */
-.result-hero{background:var(--panel);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:24px 20px;text-align:center}
-.result-hero .label{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.result-hero .num{font-size:52px;font-weight:800;line-height:1.1;color:var(--teal)}
-.result-hero .msg{color:var(--muted);font-size:15px;margin-top:4px}
-.result-actions{display:grid;gap:10px;margin-top:16px}
-@media(min-width:560px){.result-actions{grid-template-columns:1fr 1fr}}
-.btn{border-radius:15px;padding:14px;font-size:15.5px;font-weight:700;min-height:52px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink)}
-.btn.primary{background:var(--teal);border-color:transparent;color:#fff}
-@media (prefers-color-scheme: dark){.btn.primary{background:#0e5a4d;color:#eafff7}}
-.btn:hover{filter:brightness(1.05)}
-.wrong-list{margin-top:22px}
-.wrong-list h2{font-size:17px;margin:0 0 12px}
-.witem{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:15px 17px;margin-bottom:10px}
-.witem .wq{font-weight:700;font-size:15.5px;margin:6px 0 8px;line-height:1.45}
-.witem .wa{font-size:14.5px;margin:3px 0}
-.witem .wa .x{color:var(--bad);font-weight:700}
-.witem .wa .v{color:var(--good);font-weight:700}
-.witem .we{font-size:14px;color:var(--muted);margin-top:7px}
-.perfect{margin-top:18px;background:var(--good-bg);color:var(--good);border-radius:16px;padding:16px;font-weight:700;text-align:center;font-size:15.5px}
+:root{--bg:#eef4f8;--card:#fff;--ink:#17324a;--muted:#5d7285;--line:#d7e3ec;--blue:#0877b8;--blue2:#e3f2fb;--teal:#07856f;--green:#dff5e9;--greenink:#08704f;--red:#fde5e5;--redink:#a62b2b;--amber:#fff2cf;--shadow:0 8px 24px rgba(23,50,74,.08)}
+@media(prefers-color-scheme:dark){:root{--bg:#0d1822;--card:#162635;--ink:#edf6fc;--muted:#aec2d2;--line:#2b4358;--blue:#45b6ec;--blue2:#173d55;--teal:#3fd0b2;--green:#123f31;--greenink:#7ce8bd;--red:#4a2028;--redink:#ffb3b3;--amber:#453713;--shadow:none}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.5;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button{font:inherit;min-height:44px;cursor:pointer}.wrap{max-width:920px;margin:auto;padding:20px 14px 44px}
+.hero{background:linear-gradient(135deg,#075d91,#07856f);color:#fff;border-radius:22px;padding:24px 22px;box-shadow:var(--shadow)}
+.hero .tag{display:inline-block;background:rgba(255,255,255,.18);padding:4px 10px;border-radius:999px;font-size:.86rem;font-weight:700}
+h1{margin:10px 0 6px;font-size:clamp(1.65rem,5vw,2.5rem);line-height:1.15}.hero p{margin:0;opacity:.94;max-width:720px}
+.panel{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);padding:14px 0 10px}
+.filters{display:flex;gap:8px;flex-wrap:wrap}.filters button,.actions button{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 15px;font-weight:700}
+.filters button.active{background:var(--blue);border-color:var(--blue);color:#fff}.stats{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.pill{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-weight:700}.pill.good{color:var(--greenink)}.pill.bad{color:var(--redink)}
+.bar{height:10px;background:var(--line);border-radius:999px;overflow:hidden;margin-top:10px}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--teal));transition:width .25s}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.actions .primary{background:var(--teal);border-color:var(--teal);color:#fff}.actions button:disabled{opacity:.45;cursor:not-allowed}
+.q{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin:14px 0;box-shadow:var(--shadow);scroll-margin-top:190px}
+.meta{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:8px}.meta span{font-size:.82rem;font-weight:800;border-radius:999px;padding:3px 9px;background:var(--blue2);color:var(--blue)}.meta .lesson{background:var(--amber);color:inherit}
+.q h2{font-size:1.08rem;line-height:1.45;margin:0 0 13px}.opts{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.opt{text-align:left;border:1.5px solid var(--line);background:transparent;color:var(--ink);border-radius:13px;padding:11px 12px;display:flex;gap:9px;align-items:flex-start}
+.opt b{flex:0 0 28px;height:28px;display:grid;place-items:center;border-radius:50%;background:var(--blue2);color:var(--blue)}
+.opt:hover:not(:disabled){border-color:var(--blue)}.opt.correct{background:var(--green);border-color:var(--teal)}.opt.correct b{background:var(--teal);color:#fff}
+.opt.wrong{background:var(--red);border-color:var(--redink)}.opt.wrong b{background:var(--redink);color:#fff}.opt:disabled{cursor:default;opacity:1}
+.exp{display:none;margin-top:12px;border-radius:12px;padding:11px 13px;background:var(--blue2)}.exp.show{display:block}.exp strong{color:var(--blue)}
+table{width:100%;border-collapse:collapse;margin:10px 0 14px;font-size:.95rem}th,td{border:1px solid var(--line);padding:7px 8px;text-align:center}th{background:var(--blue2)}
+.wrongbox{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-top:20px}.wrongbox h2{margin:0 0 6px}.wrongbox p{color:var(--muted);margin:0 0 10px}.wronglist{display:flex;gap:8px;flex-wrap:wrap}.wronglist button{border:1px solid var(--redink);color:var(--redink);background:var(--red);border-radius:999px;padding:6px 13px;font-weight:800}
+.empty{color:var(--muted)}footer{color:var(--muted);font-size:.9rem;text-align:center;margin-top:24px}footer a{color:var(--blue);padding:8px 2px;display:inline-block}
+@media(max-width:640px){.wrap{padding:12px 10px 36px}.hero{padding:20px 17px;border-radius:18px}.opts{grid-template-columns:1fr}.q{padding:15px;scroll-margin-top:230px}.filters button{flex:1 1 auto;padding-inline:10px}table{font-size:.88rem}th,td{padding:6px 4px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bar i{transition:none}}
 </style>
 </head>
 <body>
 <main class="wrap">
+<header class="hero">
+<span class="tag">Ôn tập học kì I · Bộ 2</span>
+<h1>45 câu trắc nghiệm KHTN 7</h1>
+<p>Sinh học 18 câu · Vật lí 15 câu · Hoá học 12 câu. Bấm vào phương án để xem đúng/sai và giải thích ngay.</p>
+</header>
 
-  <!-- ===== START ===== -->
-  <section id="screen-start">
-    <div class="lead">
-      <div class="kicker">Ôn tập cuối kỳ I · Lớp 7</div>
-      <h1>60 câu trắc nghiệm Khoa học tự nhiên</h1>
-      <p>Bám sát đề cương cả ba phần Sinh học, Vật lý và Hoá học. Bấm chọn đáp án là biết ngay đúng hay sai, kèm giải thích ngắn theo sách giáo khoa.</p>
-    </div>
+<section class="panel" aria-label="Điều khiển bài luyện">
+<div class="filters" id="filters">
+<button data-mode="all" class="active">Cả bộ · 45</button>
+<button data-mode="Sinh học">Sinh học · 18</button>
+<button data-mode="Vật lí">Vật lí · 15</button>
+<button data-mode="Hoá học">Hoá học · 12</button>
+</div>
+<div class="stats">
+<span class="pill" id="progressText">Đã làm 0/45</span>
+<span class="pill good" id="rightText">Đúng: 0</span>
+<span class="pill bad" id="wrongText">Sai: 0</span>
+</div>
+<div class="bar" aria-hidden="true"><i id="barFill"></i></div>
+<div class="actions">
+<button class="primary" id="redoWrong" disabled>Làm lại câu sai</button>
+<button id="reset">Làm lại từ đầu</button>
+</div>
+</section>
 
-    <button class="mode-all" data-mode="all" type="button">
-      <span class="big">60</span>
-      <span>
-        <span class="t">Ôn cả bộ đề cương</span>
-        <span class="d" style="display:block">Sinh học 28 · Vật lý 18 · Hoá học 14 — làm một lượt như bài kiểm tra</span>
-      </span>
-      <span class="go" aria-hidden="true">→</span>
-    </button>
+<section id="quiz" aria-live="polite"></section>
 
-    <div class="or">hoặc luyện riêng từng phần</div>
+<section class="wrongbox">
+<h2>Danh sách câu sai</h2>
+<p id="wrongHint">Chưa có câu sai. Câu làm sai sẽ hiện tại đây để em ôn lại.</p>
+<div class="wronglist" id="wrongList"></div>
+</section>
 
-    <div class="modes">
-      <button class="mode sinh" data-mode="sinh" type="button">
-        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20C4 11 10 4 20 4c0 10-6 16-14 16"/><path d="M4 20C7 15 11 11 16 8"/></svg></span>
-        <span>
-          <span class="t">Sinh học</span>
-          <span class="n" style="display:block">28 câu · Bài 28–31</span>
-          <span class="d" style="display:block">Trao đổi khí, thoát hơi nước, vận chuyển các chất, dinh dưỡng ở người.</span>
-        </span>
-      </button>
-      <button class="mode ly" data-mode="ly" type="button">
-        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M6 17l4.5-5 3.5 0 5-6"/></svg></span>
-        <span>
-          <span class="t">Vật lý</span>
-          <span class="n" style="display:block">18 câu · Bài 8–12</span>
-          <span class="d" style="display:block">Tốc độ, đồ thị quãng đường – thời gian, an toàn giao thông, dao động và sóng âm.</span>
-        </span>
-      </button>
-      <button class="mode hoa" data-mode="hoa" type="button">
-        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="2" fill="currentColor" stroke="none"/><ellipse cx="12" cy="12" rx="10" ry="4.2"/><ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(120 12 12)"/></svg></span>
-        <span>
-          <span class="t">Hoá học</span>
-          <span class="n" style="display:block">14 câu · Bài 2–4</span>
-          <span class="d" style="display:block">20 nguyên tố đầu, cấu tạo nguyên tử, bảng tuần hoàn và ứng dụng.</span>
-        </span>
-      </button>
-    </div>
-
-    <div class="how">
-      <h2>Cách luyện cho nhớ</h2>
-      <ul>
-        <li>Mỗi câu đều ghi rõ thuộc phần nào và câu số mấy trong đề cương, để em biết mình đang yếu ở đâu.</li>
-        <li>Chọn sai cũng không sao — đọc giải thích rồi đi tiếp, cuối lượt bài sẽ gom riêng các câu sai.</li>
-        <li>Bấm <b>Làm lại các câu sai</b> và luyện tới khi đúng hết thì thôi.</li>
-      </ul>
-    </div>
-    <p class="note">Nội dung đối chiếu SGK Khoa học tự nhiên 7 (Kết nối tri thức với cuộc sống). Trên máy tính, em có thể bấm phím A–D để chọn và Enter để sang câu tiếp theo.</p>
-  </section>
-
-  <!-- ===== QUIZ ===== -->
-  <section id="screen-quiz" class="hidden">
-    <div class="topbar">
-      <button class="quit" id="btn-quit" type="button">← Chọn phần khác</button>
-      <div class="score">
-        <span class="chip ok" id="chip-ok">✓ 0</span>
-        <span class="chip no" id="chip-no">✗ 0</span>
-      </div>
-    </div>
-    <div class="progress" role="progressbar" aria-label="Tiến độ làm bài" id="progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="progress-fill"></i></div>
-    <div class="meta">
-      <span class="count" id="q-count"></span>
-      <span class="tag" id="q-section"></span>
-      <span class="tag ref" id="q-ref"></span>
-    </div>
-    <div class="card">
-      <p class="qtext" id="q-text"></p>
-      <div id="q-visual"></div>
-      <div class="opts" id="q-opts"></div>
-      <div class="feedback hidden" id="q-feedback"></div>
-      <button class="next hidden" id="btn-next" type="button">Câu tiếp theo →</button>
-    </div>
-  </section>
-
-  <!-- ===== RESULT ===== -->
-  <section id="screen-result" class="hidden">
-    <div class="result-hero">
-      <div class="label" id="r-label">Kết quả lượt luyện</div>
-      <div class="num" id="r-num"></div>
-      <div class="msg" id="r-msg"></div>
-    </div>
-    <div class="result-actions">
-      <button class="btn primary" id="btn-retry-wrong" type="button"></button>
-      <button class="btn" id="btn-again" type="button">Làm lại từ đầu</button>
-      <button class="btn" id="btn-home" type="button">Chọn phần khác</button>
-    </div>
-    <div id="r-wrong"></div>
-  </section>
-
+<footer>Nội dung bám SGK Khoa học tự nhiên 7 – Kết nối tri thức: Sinh Bài 28–31, Vật lí Bài 8–12, Hoá Bài 2–4. Tham khảo dạng câu hỏi tại <a href="https://loigiaihay.com/" target="_blank" rel="noopener">loigiaihay.com</a>, câu hỏi đã được viết lại.</footer>
 </main>
+
 <script>
-"use strict";
-/* Mỗi câu: [phần, câu đề cương, đề bài, đáp án đúng, [3 phương án sai], giải thích, hình/bảng (tuỳ chọn)] */
-var Q = [
-/* ============ SINH HỌC — 28 câu (14 câu đề cương × 2) ============ */
-["sinh","Câu 1","Các khí khổng thường tập trung chủ yếu ở bộ phận nào của cây?",
- "Ở lá của cây",["Ở rễ của cây","Ở hoa của cây","Ở quả của cây"],
- "Khí khổng chủ yếu nằm ở lá — bộ phận chính giúp cây trao đổi khí với môi trường."],
-["sinh","Câu 1","Muốn quan sát khí khổng dưới kính hiển vi, em nên lấy mẫu chủ yếu từ đâu?",
- "Từ lớp biểu bì của lá",["Từ vỏ của thân cây","Từ chóp của rễ cây","Từ cánh của hoa cây"],
- "Khí khổng tập trung ở lá, nên lấy lớp biểu bì lá sẽ quan sát thấy nhiều khí khổng nhất."],
+var QUESTIONS=[
+{s:"Sinh học",l:"Bài 28",q:"Trao đổi chất ở sinh vật là quá trình nào sau đây?",o:["Chỉ thải các chất không cần thiết ra môi trường ngoài","Chỉ lấy thức ăn và nước từ môi trường vào cơ thể","Lấy chất từ môi trường, biến đổi thành chất cần thiết và năng lượng, đồng thời thải chất thải","Biến đổi mọi chất trong cơ thể thành chất dự trữ lâu dài"],a:2,e:"Trao đổi chất gồm lấy chất, biến đổi chất để tạo chất cần thiết và năng lượng, rồi thải chất không cần thiết."},
+{s:"Sinh học",l:"Bài 28",q:"Khi chạy bộ, năng lượng trong cơ thể chủ yếu chuyển hoá như thế nào?",o:["Hoá năng trong chất dinh dưỡng thành động năng và nhiệt năng","Quang năng thành hoá năng tích trữ trong chất hữu cơ","Điện năng thành quang năng và năng lượng âm thanh","Nhiệt năng thành hoá năng tích trữ trong chất dinh dưỡng"],a:0,e:"Cơ bắp dùng hoá năng từ chất dinh dưỡng để vận động, một phần năng lượng toả ra dưới dạng nhiệt."},
+{s:"Sinh học",l:"Bài 28",q:"Trong quang hợp, năng lượng được chuyển hoá theo chiều nào?",o:["Hoá năng thành quang năng trong lá cây","Động năng thành nhiệt năng trong tế bào","Nhiệt năng thành điện năng trong lục lạp","Quang năng thành hoá năng tích trữ trong chất hữu cơ"],a:3,e:"Cây hấp thụ ánh sáng và tích trữ năng lượng dưới dạng hoá năng trong chất hữu cơ tạo thành."},
+{s:"Sinh học",l:"Bài 28",q:"Nguyên liệu trực tiếp của quá trình quang hợp là gì?",o:["Oxygen và glucose","Carbon dioxide và nước","Glucose và nước","Carbon dioxide và oxygen"],a:1,e:"Quang hợp dùng carbon dioxide và nước; ánh sáng cùng diệp lục là điều kiện của quá trình."},
+{s:"Sinh học",l:"Bài 28",q:"Sản phẩm của quá trình quang hợp gồm những chất nào?",o:["Chất hữu cơ (glucose) và oxygen","Carbon dioxide và nước","Chất hữu cơ và carbon dioxide","Nước và oxygen"],a:0,e:"Từ carbon dioxide và nước, cây tạo chất hữu cơ và giải phóng oxygen."},
+{s:"Sinh học",l:"Bài 28",q:"Hô hấp tế bào diễn ra theo cách nào sau đây?",o:["Tạo glucose từ carbon dioxide nhờ ánh sáng","Phân giải nước để tạo oxygen và năng lượng","Phân giải glucose với sự tham gia của oxygen, tạo carbon dioxide, nước và năng lượng","Tổng hợp protein từ amino acid trong tế bào"],a:2,e:"Hô hấp tế bào giải phóng năng lượng từ glucose khi có oxygen."},
+{s:"Sinh học",l:"Bài 28",q:"Mối quan hệ giữa quang hợp và hô hấp tế bào là gì?",o:["Hai quá trình hoàn toàn không liên quan với nhau","Sản phẩm của quá trình này là nguyên liệu của quá trình kia","Quang hợp chỉ xảy ra khi hô hấp tế bào dừng lại","Hô hấp tế bào tạo nguyên liệu ánh sáng cho quang hợp"],a:1,e:"Quang hợp tạo glucose và oxygen cho hô hấp; hô hấp tạo carbon dioxide và nước cho quang hợp."},
+{s:"Sinh học",l:"Bài 31",q:"Thứ tự đường đi của không khí khi hít vào ở người là dãy nào?",o:["Khoang mũi → khí quản → hầu → phế quản → phổi","Khoang mũi → phế quản → khí quản → hầu → phổi","Phổi → phế quản → khí quản → hầu → khoang mũi","Khoang mũi → hầu, thanh quản → khí quản → phế quản → phổi"],a:3,e:"Không khí đi qua khoang mũi, hầu và thanh quản, khí quản, phế quản rồi vào phổi."},
+{s:"Sinh học",l:"Bài 31",q:"Hít thở sâu và đều có lợi ích chính nào đối với cơ thể?",o:["Tăng trao đổi khí, giúp cơ thể lấy được nhiều oxygen hơn","Làm giảm lượng oxygen đi vào máu trong mỗi nhịp thở","Giúp phổi ngừng trao đổi carbon dioxide với môi trường","Làm cơ thể không cần hô hấp tế bào trong một thời gian"],a:0,e:"Hít sâu đưa nhiều không khí giàu oxygen vào phổi và thải carbon dioxide hiệu quả hơn."},
+{s:"Sinh học",l:"Bài 31",q:"Vì sao không nên để quá nhiều cây xanh trong phòng ngủ đóng kín vào ban đêm?",o:["Cây quang hợp mạnh nên làm phòng thừa oxygen","Cây hô hấp, lấy oxygen và thải carbon dioxide vào phòng","Cây hút hết hơi nước khiến không khí trở nên quá khô","Cây tạo glucose làm tăng nhiệt độ của phòng ngủ"],a:1,e:"Ban đêm cây vẫn hô hấp; phòng cần thông thoáng để không khí không bị giảm oxygen, tăng carbon dioxide."},
+{s:"Sinh học",l:"Bài 30",q:"Tiêu hoá thức ăn có vai trò chính nào sau đây?",o:["Tạo chất hữu cơ từ carbon dioxide và nước","Vận chuyển oxygen từ phổi đến các tế bào","Tích trữ toàn bộ thức ăn dưới dạng chất béo","Biến đổi chất có kích thước lớn thành chất nhỏ cơ thể hấp thu được"],a:3,e:"Tiêu hoá phân giải các chất phức tạp thành chất đơn giản, nhỏ để hấp thu vào máu."},
+{s:"Sinh học",l:"Bài 30",q:"Protein trong thức ăn có vai trò nổi bật nào đối với cơ thể?",o:["Cung cấp năng lượng dự trữ chủ yếu cho cơ thể","Điều hoà thân nhiệt và hoà tan các chất","Xây dựng, sửa chữa tế bào và các mô của cơ thể","Tạo oxygen cho quá trình hô hấp tế bào"],a:2,e:"Protein là vật liệu quan trọng để tạo tế bào, mô và sửa chữa các phần bị tổn thương."},
+{s:"Sinh học",l:"Bài 30",q:"Nhận xét nào đúng về vitamin và muối khoáng?",o:["Cần lượng nhỏ nhưng không thể thiếu, giúp điều hoà hoạt động cơ thể","Cần lượng rất lớn vì là nguồn năng lượng chính của cơ thể","Chỉ cần khi cơ thể vận động mạnh hoặc bị ốm nặng","Có thể thay thế hoàn toàn protein, lipid và carbohydrate"],a:0,e:"Vitamin và muối khoáng cần ít nhưng tham gia điều hoà nhiều hoạt động sống quan trọng."},
+{s:"Sinh học",l:"Bài 30",q:"Nước có vai trò nào sau đây trong cơ thể sinh vật?",o:["Chỉ là chất dự trữ năng lượng lâu dài","Chỉ giúp tạo màu cho các cơ quan trong cơ thể","Chỉ tham gia tạo xương và răng chắc khoẻ","Là dung môi hoà tan, vận chuyển chất và điều hoà thân nhiệt"],a:3,e:"Nước hoà tan nhiều chất, vận chuyển chất trong cơ thể và góp phần điều hoà nhiệt độ."},
+{s:"Sinh học",l:"Bài 29",q:"Nhận định nào sau đây KHÔNG đúng về trao đổi nước ở thực vật?",o:["Ánh sáng mạnh thường làm cây thoát hơi nước nhiều hơn","Độ ẩm không khí càng cao, cây thoát hơi nước càng mạnh","Nhiệt độ cao thường làm cây thoát hơi nước nhiều hơn","Đất thiếu nước làm rễ cây hấp thu nước khó khăn hơn"],a:1,e:"Không khí càng ẩm, sự chênh lệch độ ẩm càng nhỏ nên cây thoát hơi nước chậm hơn."},
+{s:"Sinh học",l:"Bài 29",q:"Trước khi trồng cây, cày bừa và bón lót giúp ích gì cho cây?",o:["Đất tơi xốp, thoáng khí, rễ hấp thu nước và muối khoáng tốt hơn","Đất bị nén chặt để rễ không cần hút nước và chất khoáng","Cây không cần quang hợp trong những ngày đầu sau trồng","Lá cây giảm thoát hơi nước hoàn toàn trong mùa khô"],a:0,e:"Đất tơi xốp, thoáng và có dinh dưỡng giúp bộ rễ phát triển, hút nước và muối khoáng thuận lợi."},
+{s:"Sinh học",l:"Bài 29",q:"Cành hoa bị héo cắm vào nước một thời gian lại tươi. Hiện tượng này nhờ quá trình nào?",o:["Mạch rây vận chuyển chất hữu cơ từ lá xuống cành","Khí khổng tạo thêm nước cho các tế bào của hoa","Mạch gỗ vận chuyển nước từ bình lên cành và hoa","Rễ phụ mọc nhanh để hút nước trong bình"],a:2,e:"Nước được mạch gỗ dẫn lên, giúp tế bào lấy lại nước và cành hoa tươi trở lại."},
+{s:"Sinh học",l:"Bài 29",q:"Cắt một khoanh vỏ quanh thân cây, sau một thời gian mép trên vết cắt phình to. Nguyên nhân là gì?",o:["Nước trong mạch gỗ bị ứ đọng ở phía trên vết cắt","Chất hữu cơ trong mạch rây bị ứ đọng, không vận chuyển xuống được","Rễ tạo quá nhiều chất hữu cơ rồi đẩy ngược lên thân","Vỏ cây tự tạo thêm gỗ mới ở cả hai mép vết cắt"],a:1,e:"Khoanh vỏ làm đứt mạch rây nên chất hữu cơ từ lá xuống bị chặn lại và tích tụ ở mép trên."},
 
-["sinh","Câu 2","Một phân tử nước được cấu tạo gồm những nguyên tử nào?",
- "1 nguyên tử oxygen và 2 nguyên tử hydrogen",
- ["2 nguyên tử oxygen và 1 nguyên tử hydrogen","1 nguyên tử oxygen và 1 nguyên tử hydrogen","2 nguyên tử oxygen và 2 nguyên tử hydrogen"],
- "Phân tử nước H₂O gồm 2 nguyên tử hydrogen liên kết với 1 nguyên tử oxygen."],
-["sinh","Câu 2","Trong một phân tử nước, số nguyên tử hydrogen so với số nguyên tử oxygen thì thế nào?",
- "Gấp hai lần số oxygen",["Bằng đúng số oxygen","Gấp ba lần số oxygen","Chỉ bằng nửa số oxygen"],
- "Nước có 2 hydrogen và 1 oxygen, nên hydrogen gấp đôi oxygen — đó là ý nghĩa của số 2 trong H₂O."],
+{s:"Vật lí",l:"Bài 8",q:"Bốn bạn chạy cùng quãng đường 100 m với thời gian như bảng. Bạn nào chạy nhanh nhất?",t:"<table><tr><th>Bạn</th><th>An</th><th>Bình</th><th>Chi</th><th>Dũng</th></tr><tr><th>Thời gian (s)</th><td>16</td><td>15</td><td>17</td><td>14</td></tr></table>",o:["An","Bình","Chi","Dũng"],a:3,e:"Cùng quãng đường 100 m, Dũng dùng thời gian ngắn nhất (14 s) nên chạy nhanh nhất."},
+{s:"Vật lí",l:"Bài 8",q:"Đơn vị đo tốc độ chuẩn trong hệ SI là đơn vị nào?",o:["m/s","km/h","m/phút","km/phút"],a:0,e:"Đơn vị chuẩn SI của tốc độ là mét trên giây (m/s); km/h là đơn vị thông dụng."},
+{s:"Vật lí",l:"Bài 8",q:"Một ô tô chạy với tốc độ 72 km/h. Tốc độ này bằng bao nhiêu m/s?",o:["15 m/s","18 m/s","20 m/s","25 m/s"],a:2,e:"72 km/h = 72 : 3,6 = 20 m/s."},
+{s:"Vật lí",l:"Bài 8",q:"Một người đi bộ với tốc độ 5 m/s trong 25 phút. Quãng đường người đó đi được là bao nhiêu?",o:["1,25 km","7,5 km","12,5 km","75 km"],a:1,e:"25 phút = 1 500 s. Quãng đường = 5 × 1 500 = 7 500 m = 7,5 km."},
+{s:"Vật lí",l:"Bài 8",q:"Một đoàn tàu đi 30 km trong 45 phút. Tốc độ của tàu là bao nhiêu?",o:["30 km/h","36 km/h","45 km/h","40 km/h"],a:3,e:"45 phút = 0,75 h. Tốc độ = 30 : 0,75 = 40 km/h."},
+{s:"Vật lí",l:"Bài 8",q:"Ô tô đi 20 phút với tốc độ 54 km/h, sau đó đi 30 phút với tốc độ 60 km/h. Tổng quãng đường ô tô đi được là bao nhiêu?",o:["48 km","42 km","54 km","57 km"],a:0,e:"Quãng đầu: 54 × 1/3 = 18 km. Quãng sau: 60 × 1/2 = 30 km. Tổng là 48 km."},
+{s:"Vật lí",l:"Bài 8",q:"Ba bạn có tốc độ lần lượt là 1,5 m/s; 72 m/phút; 6,2 km/h. Bạn có tốc độ lớn nhất là bạn có tốc độ nào?",o:["1,5 m/s","72 m/phút","6,2 km/h","Ba bạn nhanh bằng nhau"],a:2,e:"6,2 km/h ≈ 1,72 m/s; 72 m/phút = 1,2 m/s. Vậy 6,2 km/h là lớn nhất."},
+{s:"Vật lí",l:"Bài 9",q:"Bảng ghi quãng đường của một xe theo thời gian. Tốc độ của xe trong 2 giờ đầu là bao nhiêu?",t:"<table><tr><th>Thời gian (h)</th><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td></tr><tr><th>Quãng đường (km)</th><td>0</td><td>12</td><td>24</td><td>24</td><td>36</td></tr></table>",o:["6 km/h","12 km/h","18 km/h","24 km/h"],a:1,e:"Trong 2 giờ đầu xe đi 24 km nên tốc độ là 24 : 2 = 12 km/h."},
+{s:"Vật lí",l:"Bài 9",q:"Vật A đi 20 km trong 1 giờ, vật B đi 30 km trong 2 giờ. Nhận xét nào đúng?",o:["Vật B nhanh hơn vật A","Hai vật có tốc độ bằng nhau","Không thể so sánh tốc độ của hai vật","Vật A nhanh hơn vật B"],a:3,e:"Tốc độ của A là 20 km/h, của B là 15 km/h. Đồ thị của A dốc hơn và A nhanh hơn."},
+{s:"Vật lí",l:"Bài 11",q:"Chuyển động của quả lắc đồng hồ là ví dụ của dao động vì quả lắc chuyển động như thế nào?",o:["Qua lại quanh một vị trí cân bằng","Thẳng đều theo một hướng cố định","Tròn đều quanh trục của đồng hồ","Rơi tự do từ trên cao xuống thấp"],a:0,e:"Dao động là chuyển động qua lại quanh vị trí cân bằng, như quả lắc đồng hồ."},
+{s:"Vật lí",l:"Bài 11",q:"Vật nào sau đây là nguồn âm khi đang hoạt động?",o:["Quyển sách nằm yên trên bàn","Chiếc ghế đứng yên trong phòng","Dây đàn đang rung khi được gảy","Bức tường cố định của lớp học"],a:2,e:"Nguồn âm là vật dao động phát ra âm, chẳng hạn dây đàn đang rung."},
+{s:"Vật lí",l:"Bài 11",q:"Một vật thực hiện 600 dao động trong 1 phút. Tần số dao động của vật là bao nhiêu?",o:["6 Hz","10 Hz","60 Hz","600 Hz"],a:1,e:"1 phút = 60 s. Tần số = 600 : 60 = 10 dao động mỗi giây, tức 10 Hz."},
+{s:"Vật lí",l:"Bài 12",q:"Âm truyền nhanh nhất trong môi trường nào sau đây?",o:["Chất khí","Chất lỏng","Chân không","Chất rắn"],a:3,e:"Âm truyền nhanh nhất trong chất rắn, chậm hơn trong chất lỏng và chậm nhất trong chất khí."},
+{s:"Vật lí",l:"Bài 12",q:"Một thanh thép dài 600 m. Tiếng gõ ở một đầu truyền đến đầu kia sau 0,1 s. Tốc độ truyền âm trong thép là bao nhiêu?",o:["6 000 m/s","600 m/s","6 600 m/s","60 000 m/s"],a:0,e:"Tốc độ = 600 : 0,1 = 6 000 m/s."},
+{s:"Vật lí",l:"Bài 12",q:"Một người nghe thấy tiếng sấm sau 3 s kể từ khi nhìn thấy chớp. Biết tốc độ âm trong không khí là 330 m/s. Nơi xảy ra sấm cách người đó khoảng bao nhiêu?",o:["110 m","330 m","990 m","1 100 m"],a:2,e:"Khoảng cách = 330 × 3 = 990 m."},
 
-["sinh","Câu 3","Khi cây quang hợp, khí khổng mở ra để khí nào đi vào lá?",
- "Carbon dioxide (CO₂)",["Oxygen (O₂)","Nitrogen (N₂)","Hydrogen (H₂)"],
- "Quang hợp cần CO₂, nên khí khổng mở cho CO₂ vào lá, đồng thời O₂ tạo ra thoát ra ngoài."],
-["sinh","Câu 3","Ngoài trao đổi khí, khí khổng còn có chức năng quan trọng nào?",
- "Cho hơi nước thoát ra ngoài",
- ["Hút muối khoáng từ trong đất","Vận chuyển chất hữu cơ đi nuôi cây","Giữ cho thân cây đứng vững"],
- "Hơi nước thoát khỏi cây chủ yếu qua khí khổng ở lá; hút muối khoáng là việc của lông hút ở rễ."],
-
-["sinh","Câu 4","Ở động vật, sự trao đổi khí diễn ra trong quá trình nào?",
- "Trong quá trình hô hấp",["Trong quá trình tiêu hoá","Trong quá trình bài tiết","Trong quá trình sinh sản"],
- "Động vật lấy O₂ và thải CO₂ qua hô hấp."],
-["sinh","Câu 4","Ở thực vật, sự trao đổi khí diễn ra trong những quá trình nào?",
- "Quang hợp và hô hấp",["Chỉ trong quang hợp","Chỉ trong hô hấp","Tiêu hoá và bài tiết"],
- "Cây vừa quang hợp (lấy CO₂, thải O₂) vừa hô hấp (lấy O₂, thải CO₂), nên trao đổi khí ở cả hai quá trình."],
-
-["sinh","Câu 5","Nhờ đặc điểm nào mà rễ cây hút được nước và muối khoáng trong đất?",
- "Rễ có các tế bào lông hút",
- ["Rễ có các khí khổng nhỏ","Rễ có mạch rây ở ngoài cùng","Rễ có lớp vỏ rất dày và cứng"],
- "Tế bào lông hút ở rễ là nơi hút nước và muối khoáng từ đất vào cây."],
-["sinh","Câu 5","Tế bào lông hút ở rễ có vai trò gì đối với cây?",
- "Hút nước và muối khoáng từ đất vào rễ",
- ["Dẫn chất hữu cơ từ lá xuống rễ","Mở ra cho CO₂ đi vào để quang hợp","Dự trữ chất hữu cơ cho cây dùng dần"],
- "Lông hút tăng diện tích tiếp xúc với đất, giúp rễ hút nước và muối khoáng hiệu quả hơn."],
-
-["sinh","Câu 6","Trong cây, mạch gỗ vận chuyển gì và theo chiều nào?",
- "Nước và muối khoáng, từ rễ lên lá",
- ["Chất hữu cơ, từ lá xuống rễ","Nước và muối khoáng, từ lá xuống rễ","Chất hữu cơ, từ rễ lên lá"],
- "Mạch gỗ đưa dòng đi lên: nước và muối khoáng do rễ hút được chuyển lên thân và lá."],
-["sinh","Câu 6","Trong cây, mạch rây vận chuyển gì và tới đâu?",
- "Chất hữu cơ từ lá tới nơi cây cần hoặc nơi dự trữ",
- ["Nước và muối khoáng từ rễ lên tận ngọn cây","Hơi nước từ lá thoát thẳng ra ngoài không khí","Khí oxygen từ lá đi xuống nuôi các tế bào rễ"],
- "Chất hữu cơ tạo ra ở lá theo mạch rây tới nơi cần dùng hoặc nơi dự trữ như củ, quả, hạt."],
-
-["sinh","Câu 7","Theo sách giáo khoa, trẻ vị thành niên cần được cung cấp bao nhiêu nước mỗi ngày?",
- "40 mL cho mỗi ki-lô-gam thể trọng",
- ["20 mL cho mỗi ki-lô-gam thể trọng","60 mL cho mỗi ki-lô-gam thể trọng","80 mL cho mỗi ki-lô-gam thể trọng"],
- "SGK tính nhu cầu nước theo thể trọng: trẻ vị thành niên cần khoảng 40 mL/kg mỗi ngày."],
-["sinh","Câu 7","Một bạn học sinh nặng 40 kg. Theo mức 40 mL/kg mỗi ngày, bạn cần khoảng bao nhiêu nước trong một ngày?",
- "Khoảng 1,6 lít",["Khoảng 0,8 lít","Khoảng 1,2 lít","Khoảng 2,4 lít"],
- "40 kg × 40 mL/kg = 1 600 mL = 1,6 lít nước mỗi ngày."],
-
-["sinh","Câu 8","Thức ăn đi từ ngoài vào trong cơ thể thông qua hoạt động nào?",
- "Hoạt động ăn và uống",["Hoạt động hô hấp","Hoạt động bài tiết","Hoạt động tuần hoàn"],
- "Cơ thể thu nhận thức ăn và nước qua ăn, uống, rồi ống tiêu hoá mới tiêu hoá và hấp thụ."],
-["sinh","Câu 8","Bước đầu tiên đưa thức ăn từ bên ngoài vào ống tiêu hoá của người là gì?",
- "Ăn và uống qua miệng",["Hít thở qua mũi","Hấp thụ qua da","Bài tiết qua thận"],
- "Thức ăn vào cơ thể nhờ ăn và uống qua miệng — cửa ngõ đầu tiên của ống tiêu hoá."],
-
-["sinh","Câu 9","Theo sách giáo khoa, một con voi cần khoảng bao nhiêu nước trong một ngày?",
- "160–300 lít mỗi ngày",["16–30 lít mỗi ngày","60–100 lít mỗi ngày","400–500 lít mỗi ngày"],
- "Voi là loài lớn nên nhu cầu nước rất cao: khoảng 160–300 lít mỗi ngày."],
-["sinh","Câu 9","Cho các loài: voi, cừu, trâu. Trình tự nào thể hiện nhu cầu nước giảm dần?",
- "Voi → trâu → cừu",["Voi → cừu → trâu","Trâu → voi → cừu","Cừu → trâu → voi"],
- "Loài càng lớn càng cần nhiều nước: voi cần nhiều nhất, rồi đến trâu, cừu cần ít nhất."],
-
-["sinh","Câu 10","Sơ đồ nào thể hiện đúng con đường vận chuyển thức ăn trong ống tiêu hoá ở người?",
- "Miệng → thực quản → dạ dày → ruột → hậu môn",
- ["Miệng → dạ dày → thực quản → ruột → hậu môn","Miệng → thực quản → ruột → dạ dày → hậu môn","Thực quản → miệng → dạ dày → ruột → hậu môn"],
- "Thức ăn đi từ miệng, qua thực quản xuống dạ dày, tới ruột rồi chất thải ra ngoài qua hậu môn."],
-["sinh","Câu 10","Sau khi rời dạ dày, thức ăn tiếp tục đi tới bộ phận nào của ống tiêu hoá?",
- "Đi tới ruột",["Đi tới thực quản","Đi tới miệng","Đi tới gan"],
- "Thứ tự là miệng → thực quản → dạ dày → ruột → hậu môn, nên sau dạ dày là ruột."],
-
-["sinh","Câu 11","Vào ngày trời nắng nóng, nếu cây được cung cấp đủ nước thì sự trao đổi khí của cây thế nào?",
- "Mạnh hơn, vì khí khổng mở rộng",
- ["Yếu đi, vì khí khổng khép lại","Không đổi, vì khí khổng luôn mở","Ngừng hẳn, vì lá ngừng quang hợp"],
- "Đủ nước và có nắng, khí khổng mở rộng để lấy CO₂ cho quang hợp nên trao đổi khí diễn ra mạnh."],
-["sinh","Câu 11","Trời nắng nóng nhưng cây bị thiếu nước thì khí khổng và sự trao đổi khí thay đổi ra sao?",
- "Khí khổng khép lại, trao đổi khí giảm",
- ["Khí khổng mở rộng, trao đổi khí tăng","Khí khổng mở rộng, trao đổi khí giảm","Khí khổng khép lại, trao đổi khí tăng"],
- "Thiếu nước, cây khép khí khổng để giảm mất nước, vì thế trao đổi khí cũng giảm theo."],
-
-["sinh","Câu 12","Đo bằng nhiệt kế thấy bề mặt lá thấp hơn nhiệt độ môi trường 0,5–1 °C. Nguyên nhân của sự chênh lệch đó là gì?",
- "Thoát hơi nước mang theo nhiệt của lá",
- ["Lá hấp thụ nhiệt từ ánh sáng mặt trời","Khí khổng khép lại nên lá mát hơn","Rễ hút nước lạnh đưa thẳng lên lá"],
- "Khi hơi nước thoát qua khí khổng, nhiệt của lá bị mang theo ra ngoài nên lá mát hơn không khí xung quanh."],
-["sinh","Câu 12","Khi hơi nước thoát khỏi lá, nhiệt độ của lá thay đổi thế nào và vì sao?",
- "Giảm xuống, vì nhiệt theo hơi nước ra ngoài",
- ["Tăng lên, vì hơi nước giữ nhiệt lại trong lá","Giảm xuống, vì lá ngừng hẳn quang hợp","Tăng lên, vì khí khổng mở rộng đón nắng"],
- "Thoát hơi nước giúp hạ nhiệt độ lá, tránh cho lá bị đốt nóng dưới nắng."],
-
-["sinh","Câu 13","Chất dinh dưỡng có vai trò chung gì đối với cơ thể sinh vật?",
- "Cung cấp nguyên liệu và năng lượng cho cơ thể",
- ["Chỉ cung cấp nước cho các tế bào hoạt động","Chỉ giúp cơ thể thải chất cặn bã ra ngoài","Cung cấp oxygen cho quá trình hô hấp tế bào"],
- "Chất dinh dưỡng vừa là nguyên liệu xây dựng cơ thể, vừa cung cấp năng lượng cho mọi hoạt động sống."],
-["sinh","Câu 13","Chất dinh dưỡng nào là nguồn cung cấp năng lượng chính cho cơ thể?",
- "Carbohydrate (chất đường, bột)",
- ["Protein (chất đạm)","Muối khoáng","Vitamin"],
- "Carbohydrate cho năng lượng chính; protein chủ yếu cấu tạo cơ thể, lipid là nguồn năng lượng dự trữ."],
-
-["sinh","Câu 14","Quá trình thoát hơi nước tạo động lực chủ yếu cho dòng vận chuyển nào trong cây?",
- "Dòng nước và muối khoáng đi lên từ rễ",
- ["Dòng chất hữu cơ đi từ lá xuống rễ","Dòng khí oxygen đi vào các tế bào lá","Dòng nước đi từ lá ngược xuống đất"],
- "Hơi nước thoát ở lá kéo cột nước trong mạch gỗ đi lên, đưa nước và muối khoáng từ rễ lên lá."],
-["sinh","Câu 14","Ý nào sau đây KHÔNG phải là vai trò của quá trình thoát hơi nước đối với cây?",
- "Tạo ra chất hữu cơ để nuôi cây",
- ["Giúp CO₂ đi vào lá cho quang hợp","Hạ nhiệt độ của lá khi trời nắng","Kéo dòng nước từ rễ đi lên lá"],
- "Tạo chất hữu cơ là việc của quang hợp. Thoát hơi nước giúp cây lấy CO₂, hạ nhiệt lá và kéo dòng nước đi lên."],
-
-/* ============ VẬT LÝ — 18 câu ============ */
-["ly","Câu 1","Tốc độ là đại lượng cho biết điều gì về một chuyển động?",
- "Mức độ nhanh hay chậm của chuyển động",
- ["Quãng đường dài hay ngắn của chuyển động","Thời gian lâu hay mau của chuyển động","Hướng đi thẳng hay cong của chuyển động"],
- "Tốc độ cho biết chuyển động nhanh hay chậm: tốc độ càng lớn, vật đi càng nhanh."],
-["ly","Câu 1","Công thức nào dùng để tính tốc độ của một vật?",
- "v = s : t",["v = s × t","v = t : s","v = s + t"],
- "Tốc độ bằng quãng đường chia thời gian: v = s/t. Từ đó suy ra s = v·t và t = s/v."],
-["ly","Câu 1","Một vật chuyển động với tốc độ 5 m/s. Tốc độ này bằng bao nhiêu km/h?",
- "18 km/h",["12 km/h","15 km/h","36 km/h"],
- "1 m/s = 3,6 km/h nên 5 m/s = 5 × 3,6 = 18 km/h."],
-["ly","Câu 1","Trong phòng thực hành, để đo thời gian chuyển động chính xác, người ta thường dùng dụng cụ nào?",
- "Cổng quang điện và đồng hồ hiện số",
- ["Nhiệt kế và đồng hồ treo tường","Thước dây và cân đồng hồ","Tốc kế gắn trên xe máy"],
- "Đo tốc độ cần đo quãng đường và thời gian; thời gian đo bằng đồng hồ bấm giây hoặc cổng quang điện với đồng hồ hiện số. Trên xe, tốc kế chỉ trực tiếp tốc độ."],
-
-["ly","Câu 2","Trên đồ thị quãng đường – thời gian, trục đứng Os và trục ngang Ot biểu diễn gì?",
- "Os là quãng đường, Ot là thời gian",
- ["Os là thời gian, Ot là quãng đường","Os là tốc độ, Ot là thời gian","Os là quãng đường, Ot là tốc độ"],
- "Đồ thị s–t: trục đứng Os ghi quãng đường, trục ngang Ot ghi thời gian."],
-["ly","Câu 2","Một vật chuyển động thẳng với tốc độ không đổi. Đồ thị quãng đường – thời gian của nó có dạng gì?",
- "Đường thẳng nghiêng so với trục thời gian",
- ["Đường thẳng nằm ngang song song trục thời gian","Đường cong uốn lên ngày càng dốc hơn","Đường thẳng đứng vuông góc trục thời gian"],
- "Tốc độ không đổi thì quãng đường tăng đều theo thời gian, đồ thị là đường thẳng nghiêng. Đoạn nằm ngang nghĩa là vật đứng yên."],
-
-["ly","Câu 3","Theo quy tắc 3 giây, xe đang chạy 10 m/s cần giữ khoảng cách an toàn với xe phía trước ít nhất bao nhiêu?",
- "30 m",["13 m","20 m","40 m"],
- "Khoảng cách an toàn (m) = tốc độ (m/s) × 3 = 10 × 3 = 30 m."],
-["ly","Câu 3","Vì sao người tham gia giao thông phải tuân thủ quy định về tốc độ?",
- "Để đảm bảo an toàn, kịp xử lí khi có tình huống bất ngờ",
- ["Để xe tiêu thụ ít nhiên liệu hơn trên mọi đoạn đường","Để đồng hồ tốc kế trên xe luôn chỉ đúng số","Để quãng đường đi được ngắn lại so với dự định"],
- "Đi càng nhanh càng khó dừng xe kịp; tuân thủ tốc độ và giữ khoảng cách an toàn giúp tránh tai nạn."],
-
-["ly","Câu 4","Dao động là gì?",
- "Chuyển động lặp đi lặp lại quanh một vị trí cân bằng",
- ["Chuyển động thẳng đều theo một hướng nhất định","Sự lan truyền của âm thanh trong không khí","Chuyển động tròn đều quanh một tâm cố định"],
- "Con lắc đồng hồ, dây đàn rung… đều chuyển động qua lại quanh vị trí cân bằng — đó là dao động."],
-["ly","Câu 4","Sóng là gì?",
- "Sự lan truyền dao động trong một môi trường",
- ["Sự chuyển động của các phân tử nước đi rất xa","Chuyển động qua lại của một vật tại chỗ","Sự thay đổi nhiệt độ của môi trường xung quanh"],
- "Sóng lan truyền dao động đi xa trong môi trường, còn các phần tử của môi trường chỉ dao động tại chỗ."],
-["ly","Câu 4","Nguồn âm là gì?",
- "Vật dao động và phát ra âm",
- ["Vật phản xạ âm thanh dội lại","Môi trường cho âm truyền qua","Dụng cụ dùng để đo độ to của âm"],
- "Mặt trống rung, dây đàn rung, dây thanh quản rung — vật nào dao động phát ra âm thì vật đó là nguồn âm."],
-["ly","Câu 4","Sóng âm KHÔNG truyền được trong môi trường nào?",
- "Chân không",["Chất rắn","Chất lỏng","Chất khí"],
- "Âm truyền được trong chất rắn, lỏng, khí nhưng không truyền được trong chân không vì không có hạt vật chất để dao động."],
-["ly","Câu 4","Tốc độ truyền âm trong không khí vào khoảng bao nhiêu?",
- "Khoảng 343 m/s",["Khoảng 34 m/s","Khoảng 343 km/h","Khoảng 3 000 m/s"],
- "Trong không khí, âm truyền với tốc độ khoảng 343 m/s; trong chất lỏng và chất rắn âm truyền nhanh hơn."],
-
-["ly","Câu 5","Một người đi bộ được quãng đường 2 km trong 30 phút. Tốc độ của người đó là bao nhiêu?",
- "4 km/h",["2 km/h","6 km/h","60 km/h"],
- "30 phút = 0,5 h nên v = s/t = 2 : 0,5 = 4 km/h."],
-["ly","Câu 6","Một xe ô tô đi với tốc độ 50 km/h. Thời gian để ô tô đi hết quãng đường 60 km là bao nhiêu?",
- "1,2 giờ (1 giờ 12 phút)",
- ["1,5 giờ (1 giờ 30 phút)","1,0 giờ (1 giờ đúng)","2,2 giờ (2 giờ 12 phút)"],
- "t = s/v = 60 : 50 = 1,2 h, tức 1 giờ 12 phút."],
-
-["ly","Câu 7","Bảng ghi quãng đường theo thời gian của người đi xe đạp từ nhà. Trong khoảng thời gian nào người đó đứng yên nghỉ?",
- "Từ 5h30 đến 6h",["Từ 5h đến 5h30","Từ 6h đến 6h30","Từ 6h30 đến 7h"],
- "Từ 0,5 h đến 1 h quãng đường vẫn giữ nguyên 5 km, đồ thị đoạn này nằm ngang — người đó đứng yên nghỉ.","bike"],
-["ly","Câu 7","Vẫn với bảng số liệu của người đi xe đạp: khi đang chuyển động, người đó đi với tốc độ bao nhiêu?",
- "10 km/h",["5 km/h","7,5 km/h","15 km/h"],
- "Mỗi 0,5 h đạp xe, người đó đi được 5 km nên v = 5 : 0,5 = 10 km/h.","bike"],
-["ly","Câu 7","Tính tốc độ trung bình của người đi xe đạp trên cả quãng đường từ nhà, kể cả thời gian nghỉ.",
- "7,5 km/h",["10 km/h","5 km/h","15 km/h"],
- "Cả quãng dài 15 km đi trong 2 h (tính cả lúc nghỉ) nên tốc độ trung bình = 15 : 2 = 7,5 km/h.","bike"],
-
-/* ============ HOÁ HỌC — 14 câu ============ */
-["hoa","Ý 1 · 20 nguyên tố","Na là kí hiệu hoá học của nguyên tố nào?",
- "Sodium",["Nitrogen","Neon","Sulfur"],
- "Na là sodium (ô 11). Nitrogen là N, neon là Ne, sulfur là S."],
-["hoa","Ý 1 · 20 nguyên tố","Nguyên tố potassium có kí hiệu hoá học là gì?",
- "K",["P","Ca","Cl"],
- "Potassium kí hiệu là K (ô 19). P là phosphorus, Ca là calcium, Cl là chlorine."],
-["hoa","Ý 1 · 20 nguyên tố","Nguyên tố có số hiệu nguyên tử 12 trong bảng tuần hoàn là nguyên tố nào?",
- "Magnesium (Mg)",["Sodium (Na)","Aluminium (Al)","Calcium (Ca)"],
- "Thứ tự quanh đó: 11Na, 12Mg, 13Al. Calcium là ô 20."],
-
-["hoa","Ý 2 · Cấu tạo nguyên tử","Hạt nhân của nguyên tử được tạo thành từ những hạt nào?",
- "Proton và neutron",["Proton và electron","Neutron và electron","Chỉ có electron"],
- "Nguyên tử gồm hạt nhân ở giữa (proton + neutron) và lớp vỏ electron chuyển động xung quanh."],
-["hoa","Ý 2 · Cấu tạo nguyên tử","Ở nguyên tử trung hoà về điện, số proton trong hạt nhân luôn bằng số nào?",
- "Bằng số electron, và bằng số hiệu nguyên tử Z",
- ["Bằng số neutron, và bằng khối lượng nguyên tử","Bằng số lớp electron của nguyên tử đó","Bằng số electron ở lớp ngoài cùng"],
- "Số p = số e = Z. Biết số hiệu nguyên tử là biết ngay số proton và số electron."],
-["hoa","Ý 2 · Cấu tạo nguyên tử","Nguyên tử carbon có 6 electron. Các electron này được sắp xếp trên các lớp như thế nào?",
- "Lớp trong 2 electron, lớp ngoài 4 electron",
- ["Lớp trong 4 electron, lớp ngoài 2 electron","Cả 6 electron cùng nằm trên một lớp","Lớp trong 2, lớp giữa 2, lớp ngoài 2"],
- "Lớp thứ nhất chứa tối đa 2 electron, còn lại 4 electron xếp vào lớp thứ hai: carbon xếp 2–4."],
-["hoa","Ý 2 · Cấu tạo nguyên tử","Nguyên tử chlorine có 17 electron xếp 2–8–7. Lớp electron ngoài cùng của chlorine có bao nhiêu electron?",
- "7 electron",["2 electron","8 electron","17 electron"],
- "Chlorine có 3 lớp electron, lớp ngoài cùng có 7 electron — vì thế chlorine thuộc nhóm VIIA."],
-
-["hoa","Ý 3 · Bảng tuần hoàn","Ô nguyên tố trong bảng tuần hoàn cho em biết những thông tin nào?",
- "Kí hiệu, tên nguyên tố, số hiệu nguyên tử và khối lượng nguyên tử",
- ["Chỉ kí hiệu hoá học và màu sắc của nguyên tố đó","Số neutron, số lớp electron và nhiệt độ nóng chảy","Tên người tìm ra nguyên tố và năm nguyên tố được tìm thấy"],
- "Nhìn một ô là đọc được kí hiệu, tên, số hiệu Z và khối lượng nguyên tử của nguyên tố."],
-["hoa","Ý 3 · Bảng tuần hoàn","Một nguyên tử có 3 lớp electron và 2 electron ở lớp ngoài cùng. Nguyên tố đó nằm ở đâu trong bảng tuần hoàn?",
- "Chu kì 3, nhóm IIA",["Chu kì 2, nhóm IIIA","Chu kì 3, nhóm IIIA","Chu kì 2, nhóm IIA"],
- "Số chu kì bằng số lớp electron; với nhóm A, số thứ tự nhóm bằng số electron lớp ngoài cùng."],
-["hoa","Ý 3 · Bảng tuần hoàn","Magnesium (Mg) ở ô 12. Vị trí và tính chất của Mg trong bảng tuần hoàn là gì?",
- "Chu kì 3, nhóm IIA, là kim loại",
- ["Chu kì 3, nhóm IIA, là phi kim","Chu kì 2, nhóm IIA, là kim loại","Chu kì 3, nhóm VIA, là kim loại"],
- "Mg có 3 lớp electron (2–8–2) nên chu kì 3, 2 electron lớp ngoài nên nhóm IIA, và Mg là kim loại."],
-["hoa","Ý 3 · Bảng tuần hoàn","Calcium (Ca) ở ô 20. Ca thuộc chu kì, nhóm nào và là loại nguyên tố gì?",
- "Chu kì 4, nhóm IIA, là kim loại",
- ["Chu kì 4, nhóm IIA, là phi kim","Chu kì 3, nhóm IIA, là kim loại","Chu kì 4, nhóm IVA, là kim loại"],
- "Ca xếp electron 2–8–8–2: 4 lớp nên chu kì 4, 2 electron lớp ngoài nên nhóm IIA, cùng nhóm kim loại với Mg."],
-["hoa","Ý 3 · Bảng tuần hoàn","Phosphorus (P) ở ô 15. Nhận định nào về P là đúng?",
- "Chu kì 3, nhóm VA, là phi kim",
- ["Chu kì 3, nhóm VA, là kim loại","Chu kì 3, nhóm IIA, là phi kim","Chu kì 4, nhóm VA, là khí hiếm"],
- "P xếp 2–8–5 nên chu kì 3, nhóm VA. P là phi kim — phi kim nằm ở góc trên bên phải bảng, kim loại ở góc dưới bên trái."],
-["hoa","Ý 3 · Bảng tuần hoàn","Các nguyên tố helium (He), neon (Ne), argon (Ar) có điểm chung gì?",
- "Đều là khí hiếm, thuộc nhóm VIIIA",
- ["Đều là kim loại, thuộc nhóm IA","Đều là phi kim, thuộc nhóm VIIA","Đều cùng thuộc một chu kì 2"],
- "He, Ne, Ar là khí hiếm ở cột cuối cùng bên phải của bảng tuần hoàn, nhóm VIIIA."],
-
-["hoa","Ý 4 · Ứng dụng","Theo sách giáo khoa, aluminium (nhôm) thường được dùng làm gì trong đời sống?",
- "Màng bọc thực phẩm",
- ["Lõi của dây điện","Đồ trang sức quý","Bơm vào khinh khí cầu"],
- "Nhôm nhẹ, dát mỏng được nên làm màng bọc thực phẩm. SGK còn nêu copper làm lõi dây điện, iron dùng trong xây dựng, gold làm trang sức, helium bơm khinh khí cầu."]
+{s:"Hoá học",l:"Bài 3",q:"Đến nay, con người đã tìm ra bao nhiêu nguyên tố hoá học?",o:["92 nguyên tố","108 nguyên tố","112 nguyên tố","118 nguyên tố"],a:3,e:"Hiện nay đã biết 118 nguyên tố hoá học."},
+{s:"Hoá học",l:"Bài 3",q:"Nguyên tố hoá học là tập hợp các nguyên tử có cùng đặc điểm nào?",o:["Cùng số proton trong hạt nhân","Cùng số neutron trong hạt nhân","Cùng khối lượng nguyên tử","Cùng số lớp electron"],a:0,e:"Các nguyên tử của cùng một nguyên tố có cùng số proton, tức cùng điện tích hạt nhân."},
+{s:"Hoá học",l:"Bài 3",q:"Trong các nguyên tố iodine, fluorine, neon, silicon, oxygen, có bao nhiêu nguyên tố có kí hiệu hoá học gồm 1 chữ cái?",o:["1 nguyên tố","2 nguyên tố","3 nguyên tố","4 nguyên tố"],a:2,e:"Iodine (I), fluorine (F) và oxygen (O) có kí hiệu 1 chữ cái; neon (Ne), silicon (Si) có 2 chữ cái."},
+{s:"Hoá học",l:"Bài 3",q:"Số hiệu nguyên tử của một nguyên tố cho biết điều gì?",o:["Số neutron trong hạt nhân nguyên tử","Số proton trong hạt nhân nguyên tử","Khối lượng của nguyên tử tính bằng amu","Số electron ở lớp ngoài cùng"],a:1,e:"Số hiệu nguyên tử bằng số proton trong hạt nhân."},
+{s:"Hoá học",l:"Bài 2",q:"Nguyên tử X có tổng số hạt proton, neutron, electron là 52; số proton là 17. Số electron và neutron của X lần lượt là bao nhiêu?",o:["17 electron và 35 neutron","35 electron và 17 neutron","18 electron và 17 neutron","17 electron và 18 neutron"],a:3,e:"Nguyên tử trung hoà nên electron = proton = 17. Neutron = 52 − 17 − 17 = 18."},
+{s:"Hoá học",l:"Bài 2",q:"Lớp electron thứ hai của nguyên tử chứa tối đa bao nhiêu electron?",o:["8 electron","2 electron","6 electron","18 electron"],a:0,e:"Lớp thứ nhất chứa tối đa 2 electron, lớp thứ hai chứa tối đa 8 electron."},
+{s:"Hoá học",l:"Bài 2",q:"Khối lượng nguyên tử của carbon là bao nhiêu?",o:["6 amu","12 amu","16 amu","24 amu"],a:1,e:"Khối lượng nguyên tử carbon là 12 amu; oxygen là 16 amu."},
+{s:"Hoá học",l:"Bài 2",q:"Nguyên tử calcium có khối lượng 40 amu, nguyên tử oxygen có khối lượng 16 amu. Nguyên tử calcium nặng hơn nguyên tử oxygen bao nhiêu lần?",o:["1,5 lần","2 lần","2,5 lần","4 lần"],a:2,e:"40 : 16 = 2,5. Vậy nguyên tử calcium nặng hơn 2,5 lần."},
+{s:"Hoá học",l:"Bài 4",q:"Trong bảng tuần hoàn, các nguyên tố được sắp xếp theo nguyên tắc nào?",o:["Chiều tăng dần khối lượng nguyên tử","Chiều giảm dần số lớp electron","Thứ tự bảng chữ cái của tên nguyên tố","Chiều tăng dần số proton trong hạt nhân"],a:3,e:"Bảng tuần hoàn sắp xếp nguyên tố theo chiều tăng dần điện tích hạt nhân, tức số proton."},
+{s:"Hoá học",l:"Bài 4",q:"Số thứ tự của chu kì trong bảng tuần hoàn cho biết điều gì về nguyên tử?",o:["Số lớp electron của nguyên tử","Số electron lớp ngoài cùng","Số neutron trong hạt nhân","Khối lượng nguyên tử của nguyên tố"],a:0,e:"Nguyên tố ở chu kì nào thì nguyên tử của nó có số lớp electron bằng số thứ tự chu kì đó."},
+{s:"Hoá học",l:"Bài 4",q:"Các nguyên tố thuộc nhóm VIIA trong bảng tuần hoàn được gọi là gì?",o:["Kim loại kiềm","Khí hiếm","Halogen","Kim loại kiềm thổ"],a:2,e:"Nhóm VIIA gồm các halogen như fluorine, chlorine, bromine, iodine."},
+{s:"Hoá học",l:"Bài 4",q:"Dãy nào sau đây gồm các kim loại kiềm thuộc nhóm IA?",o:["Fluorine, chlorine, bromine, iodine","Lithium, sodium, potassium, rubidium","Helium, neon, argon, krypton","Calcium, magnesium, barium, strontium"],a:1,e:"Nhóm IA gồm các kim loại kiềm như lithium (Li), sodium (Na), potassium (K), rubidium (Rb)."}
 ];
 
-/* Vị trí đáp án đúng của từng câu (0=A,1=B,2=C,3=D) — chia đều 15/15/15/15, không lặp 3 lần liên tiếp */
-var POS = [2,1,3,0,3,0,2,0,2,0,0,3,1,0,1,3,3,1,1,0,2,3,1,3,1,2,2,1,0,1,0,2,3,3,0,3,0,2,2,3,2,2,0,3,3,0,1,3,2,2,1,1,2,0,1,2,1,1,0,3];
-
-var SECTION = { sinh:"Sinh học", ly:"Vật lý", hoa:"Hoá học" };
-var LETTERS = ["A","B","C","D"];
-
-var BIKE_TABLE =
- '<table class="data"><tbody>' +
- '<tr><th>Thời điểm</th><td>5h</td><td>5h30</td><td>6h</td><td>6h30</td><td>7h</td></tr>' +
- '<tr><th>Thời gian (h)</th><td>0</td><td>0,5</td><td>1</td><td>1,5</td><td>2</td></tr>' +
- '<tr><th>Quãng đường (km)</th><td>0</td><td>5</td><td>5</td><td>10</td><td>15</td></tr>' +
- '</tbody></table>';
-
-function optionsOf(i){
-  var q = Q[i], opts = q[4].slice();
-  opts.splice(POS[i], 0, q[3]);
-  return opts;
-}
-function $(id){ return document.getElementById(id); }
-function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
-
-var queue = [];      /* chỉ số câu hỏi trong lượt hiện tại */
-var cursor = 0;
-var answers = {};    /* chỉ số câu -> vị trí đã chọn (lượt hiện tại) */
-var modeLabel = "";
-var lastMode = "all";
-var answered = false;
-
-function show(id){
-  ["screen-start","screen-quiz","screen-result"].forEach(function(s){
-    $(s).classList.toggle("hidden", s !== id);
+var answers={}, mode="all", redoIds=null;
+var quiz=document.getElementById("quiz"), letters=["A","B","C","D"];
+function visibleIndexes(){
+  var arr=[];
+  QUESTIONS.forEach(function(q,i){
+    if(redoIds){ if(redoIds.indexOf(i)>-1) arr.push(i); }
+    else if(mode==="all"||q.s===mode) arr.push(i);
   });
-  window.scrollTo(0,0);
+  return arr;
 }
-
-function startMode(mode){
-  lastMode = mode;
-  queue = [];
-  Q.forEach(function(q,i){ if(mode === "all" || q[0] === mode) queue.push(i); });
-  modeLabel = mode === "all" ? "Cả bộ đề cương · 60 câu" : SECTION[mode] + " · " + queue.length + " câu";
-  begin();
-}
-function begin(){
-  cursor = 0; answers = {};
-  show("screen-quiz");
-  render();
-}
-
-function tally(){
-  var ok = 0, no = 0;
-  Object.keys(answers).forEach(function(k){
-    if(answers[k] === POS[+k]) ok++; else no++;
-  });
-  return { ok:ok, no:no };
-}
-
 function render(){
-  answered = false;
-  var i = queue[cursor], q = Q[i], t = tally();
-  $("chip-ok").textContent = "✓ " + t.ok;
-  $("chip-no").textContent = "✗ " + t.no;
-  var pct = Math.round(cursor / queue.length * 100);
-  $("progress-fill").style.width = pct + "%";
-  $("progress").setAttribute("aria-valuenow", pct);
-  $("q-count").textContent = "Câu " + (cursor+1) + "/" + queue.length;
-  var sec = $("q-section");
-  sec.textContent = SECTION[q[0]];
-  sec.className = "tag " + q[0];
-  $("q-ref").textContent = "Đề cương · " + q[1];
-  $("q-text").textContent = q[2];
-  $("q-visual").innerHTML = q[6] === "bike" ? BIKE_TABLE : "";
-  var fb = $("q-feedback"); fb.className = "feedback hidden"; fb.innerHTML = "";
-  var next = $("btn-next");
-  next.classList.add("hidden");
-  next.textContent = cursor === queue.length - 1 ? "Xem kết quả →" : "Câu tiếp theo →";
-
-  var box = $("q-opts"); box.innerHTML = "";
-  optionsOf(i).forEach(function(text, pos){
-    var b = document.createElement("button");
-    b.type = "button"; b.className = "opt"; b.dataset.pos = pos;
-    b.innerHTML = '<span class="k">' + LETTERS[pos] + '</span><span>' + esc(text) + '</span><span class="mark" aria-hidden="true"></span>';
-    b.addEventListener("click", function(){ choose(pos); });
-    box.appendChild(b);
-  });
-}
-
-function choose(pos){
-  if(answered) return;
-  answered = true;
-  var i = queue[cursor], q = Q[i], right = POS[i];
-  answers[i] = pos;
-  var t = tally();
-  $("chip-ok").textContent = "✓ " + t.ok;
-  $("chip-no").textContent = "✗ " + t.no;
-  var pct = Math.round((cursor+1) / queue.length * 100);
-  $("progress-fill").style.width = pct + "%";
-  $("progress").setAttribute("aria-valuenow", pct);
-
-  Array.prototype.forEach.call($("q-opts").children, function(b){
-    var p = +b.dataset.pos;
-    b.disabled = true;
-    if(p === right){ b.classList.add("correct"); b.querySelector(".mark").textContent = "✓"; }
-    else if(p === pos){ b.classList.add("wrong"); b.querySelector(".mark").textContent = "✗"; }
-    else b.classList.add("dim");
-  });
-
-  var ok = pos === right;
-  var fb = $("q-feedback");
-  fb.className = "feedback " + (ok ? "ok" : "no");
-  fb.innerHTML = '<div class="h">' + (ok ? "Đúng rồi!" : "Chưa đúng — đáp án đúng là " + LETTERS[right] + ".") +
-                 '</div><div>' + esc(q[5]) + '</div>';
-  var next = $("btn-next");
-  next.classList.remove("hidden");
-  next.focus({ preventScroll:true });
-}
-
-function nextQuestion(){
-  if(cursor < queue.length - 1){ cursor++; render(); window.scrollTo(0,0); }
-  else showResult();
-}
-
-function showResult(){
-  var t = tally(), total = queue.length;
-  var wrong = queue.filter(function(i){ return answers[i] !== POS[i]; });
-  $("r-label").textContent = modeLabel;
-  $("r-num").textContent = t.ok + "/" + total;
-  var ratio = t.ok / total;
-  $("r-msg").textContent =
-    wrong.length === 0 ? "Đúng hết cả lượt — phần này em nắm chắc rồi!" :
-    ratio >= 0.85 ? "Rất tốt! Chỉ còn vài câu cần xem lại ở dưới." :
-    ratio >= 0.6  ? "Khá rồi. Luyện lại các câu sai bên dưới là sẽ chắc hơn nhiều." :
-                    "Chưa sao cả — đọc kỹ giải thích các câu sai rồi làm lại, điểm sẽ lên nhanh thôi.";
-
-  var retry = $("btn-retry-wrong");
-  if(wrong.length){
-    retry.classList.remove("hidden");
-    retry.textContent = "Làm lại " + wrong.length + " câu sai";
-    retry.onclick = function(){
-      queue = wrong.slice();
-      modeLabel = "Luyện lại câu sai · " + queue.length + " câu";
-      begin();
-    };
-  } else {
-    retry.classList.add("hidden");
-  }
-
-  var html = "";
-  if(!wrong.length){
-    html = '<div class="perfect">Không có câu sai nào trong lượt này.</div>';
-  } else {
-    html = '<div class="wrong-list"><h2>Các câu em làm sai (' + wrong.length + ')</h2>';
-    wrong.forEach(function(i){
-      var q = Q[i], opts = optionsOf(i);
-      html += '<div class="witem">' +
-        '<span class="tag ' + q[0] + '">' + SECTION[q[0]] + '</span> ' +
-        '<span class="tag ref">Đề cương · ' + esc(q[1]) + '</span>' +
-        '<div class="wq">' + esc(q[2]) + '</div>' +
-        (q[6] === "bike" ? BIKE_TABLE : "") +
-        '<div class="wa"><span class="x">✗ Em chọn ' + LETTERS[answers[i]] + ':</span> ' + esc(opts[answers[i]]) + '</div>' +
-        '<div class="wa"><span class="v">✓ Đáp án đúng ' + LETTERS[POS[i]] + ':</span> ' + esc(q[3]) + '</div>' +
-        '<div class="we">' + esc(q[5]) + '</div></div>';
+  var idx=visibleIndexes(); quiz.innerHTML="";
+  idx.forEach(function(i){
+    var q=QUESTIONS[i], card=document.createElement("article");
+    card.className="q"; card.id="q"+i;
+    var html='<div class="meta"><span>Câu '+(i+1)+'</span><span>'+q.s+'</span><span class="lesson">'+q.l+'</span></div>';
+    html+="<h2>"+q.q+"</h2>"+(q.t||"")+'<div class="opts">';
+    q.o.forEach(function(opt,j){
+      var cls="opt", dis="";
+      if(answers[i]!==undefined){dis=" disabled"; if(j===q.a)cls+=" correct"; else if(j===answers[i])cls+=" wrong";}
+      html+='<button class="'+cls+'" data-q="'+i+'" data-o="'+j+'"'+dis+'><b>'+letters[j]+"</b><span>"+opt+"</span></button>";
     });
-    html += "</div>";
-  }
-  $("r-wrong").innerHTML = html;
-  show("screen-result");
+    html+="</div>";
+    if(answers[i]!==undefined){
+      html+='<div class="exp show"><strong>'+(answers[i]===q.a?"Đúng!":"Chưa đúng.")+"</strong> Đáp án "+letters[q.a]+". "+q.e+"</div>";
+    }
+    card.innerHTML=html; quiz.appendChild(card);
+  });
+  quiz.querySelectorAll(".opt").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      answers[btn.dataset.q]=Number(btn.dataset.o); render(); updateStats();
+    });
+  });
+  updateStats();
 }
-
-document.querySelectorAll("[data-mode]").forEach(function(b){
-  b.addEventListener("click", function(){ startMode(b.dataset.mode); });
+function updateStats(){
+  var idx=visibleIndexes(), done=0,right=0,wrong=0,wrongIds=[];
+  Object.keys(answers).forEach(function(k){
+    if(answers[k]===QUESTIONS[k].a)right++; else {wrong++; wrongIds.push(Number(k));}
+  });
+  idx.forEach(function(i){if(answers[i]!==undefined)done++;});
+  document.getElementById("progressText").textContent="Đã làm "+done+"/"+idx.length;
+  document.getElementById("rightText").textContent="Đúng: "+right;
+  document.getElementById("wrongText").textContent="Sai: "+wrong;
+  document.getElementById("barFill").style.width=(idx.length?done/idx.length*100:0)+"%";
+  document.getElementById("redoWrong").disabled=wrongIds.length===0;
+  var list=document.getElementById("wrongList"); list.innerHTML="";
+  document.getElementById("wrongHint").textContent=wrongIds.length?
+    "Em đã sai "+wrongIds.length+" câu. Bấm số câu để xem lại, hoặc bấm “Làm lại câu sai”.":
+    "Chưa có câu sai. Câu làm sai sẽ hiện tại đây để em ôn lại.";
+  wrongIds.sort(function(a,b){return a-b;}).forEach(function(i){
+    var b=document.createElement("button"); b.textContent="Câu "+(i+1);
+    b.addEventListener("click",function(){
+      if(redoIds|| (mode!=="all"&&mode!==QUESTIONS[i].s)){redoIds=null;mode="all";syncFilters();render();}
+      document.getElementById("q"+i).scrollIntoView({behavior:"smooth",block:"start"});
+    });
+    list.appendChild(b);
+  });
+}
+function syncFilters(){
+  document.querySelectorAll("#filters button").forEach(function(b){
+    b.classList.toggle("active",!redoIds&&b.dataset.mode===mode);
+  });
+}
+document.querySelectorAll("#filters button").forEach(function(b){
+  b.addEventListener("click",function(){mode=b.dataset.mode;redoIds=null;syncFilters();render();});
 });
-$("btn-quit").addEventListener("click", function(){ show("screen-start"); });
-$("btn-home").addEventListener("click", function(){ show("screen-start"); });
-$("btn-again").addEventListener("click", function(){ startMode(lastMode); });
-$("btn-next").addEventListener("click", nextQuestion);
-
-document.addEventListener("keydown", function(e){
-  if($("screen-quiz").classList.contains("hidden")) return;
-  if(e.metaKey || e.ctrlKey || e.altKey) return;
-  var k = e.key.toUpperCase();
-  var idx = LETTERS.indexOf(k);
-  if(idx === -1 && ["1","2","3","4"].indexOf(e.key) !== -1) idx = +e.key - 1;
-  if(idx !== -1 && !answered){ e.preventDefault(); choose(idx); }
-  else if(e.key === "Enter" && answered && document.activeElement !== $("btn-next")){
-    e.preventDefault(); nextQuestion();
-  }
+document.getElementById("redoWrong").addEventListener("click",function(){
+  var ids=Object.keys(answers).filter(function(k){return answers[k]!==QUESTIONS[k].a;}).map(Number);
+  if(!ids.length)return;
+  ids.forEach(function(i){delete answers[i];});
+  redoIds=ids; syncFilters(); render();
+  window.scrollTo({top:0,behavior:"smooth"});
 });
+document.getElementById("reset").addEventListener("click",function(){
+  answers={}; redoIds=null; mode="all"; syncFilters(); render();
+  window.scrollTo({top:0,behavior:"smooth"});
+});
+render();
 </script>
 </body>
 </html>
